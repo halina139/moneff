@@ -1,0 +1,83 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Home
+{% endblock %}
+
+{% block main %}
+
+    <div class="container-fluid position-relative top-50 start-50 translate-middle">
+    <!--Overall-->
+        <details class="mb-5">
+            <summary>
+                Overall
+            </summary>
+            <table class="table table-dark mt-3">
+                {% for overall in overalls %}
+                    <tr>
+                        <th>{{ overall.input_type }}</th>
+                        <td> {{ overall["SUM(amount)"]}}</td>
+                        <td>{{ overall.percent }} %</td>
+                    </tr>
+                {% endfor %}
+            </table>
+        </details>
+    <!--Income-->
+        <details class="mb-5">
+            <summary>
+                Income
+            </summary>
+            <table class="table table-dark mt-3">
+                <thead>
+                    <tr>
+                        <th class="font-weight-bold">Categories</th>
+                        <th class="font-weight-bold">Sum </th>
+                        <th class="font-weight-bold">Percentage </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for income in incomes %}
+                        <tr>
+                            <td>{{ income.name}}</td>
+                            <td> {{ income["SUM(amount)"] }}</td>
+                            <td>{{ income.percent }} %</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </details>
+    <!--Expense-->
+        <details class="mb-5">
+            <summary>
+                Expense
+            </summary>
+            <table class="table table-dark mt-3">
+                {% for expense_type in expense_types %}
+                    <tr>
+                        <th>{{ expense_type.expense_type }}</th>
+                        <td> {{ expense_type["SUM(amount)"]}}</td>
+                        <td>{{ expense_type.percent }} %</td>
+                    </tr>
+                {% endfor %}
+            </table>
+            <table class="table table-dark mt-3">
+                <thead>
+                    <tr>
+                        <th class="font-weight-bold">Categories</th>
+                        <th class="font-weight-bold">Sum </th>
+                        <th class="font-weight-bold">Percentage </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for expense in expenses %}
+                        <tr>
+                            <td>{{ expense.name}}</td>
+                            <td> {{ expense["SUM(amount)"] }}</td>
+                            <td>{{ expense.percent }} %</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </details>
+    </div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Add expense
+{% endblock %}
+
+{% block main %}
+    <form action="/expense" method="post">
+        <!-- Type -->
+        <div class="mb-3">
+            <select class="form-select mx-auto w-auto" name="type">
+                <option disabled selected value="">Type</option>
+                {% for type in types %}
+                <option value="{{ type }}">{{ type }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <!-- Category -->
+        <div class="mb-3">
+            <select class="form-select mx-auto w-auto" name="category">
+                <option disabled selected value="">Category</option>
+                {% for category in categories %}
+                <option value="{{ category.name }}">{{ category.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <!-- Amount -->
+        <div class="mb-3">
+            <span class="currency_symbol">$</span>
+            <input autocomplete="off" autofocus class="form-control mx-auto amount" name="amount" placeholder="0.00" type="number" step="any" min="0">
+        </div>
+        <!-- Time -->
+        <div class="mb-3">
+            <input class="form-control mx-auto w-auto" name="time" value="{{ time }}" type="date">
+        </div>
+        <button class="btn btn-primary" type="submit">Add expense</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Change Category
+{% endblock %}
+
+{% block main %}
+    <div class="position-absolute top-50 start-50 translate-middle">
+        <form action="/change_categories" method="post">
+        <!--Input type-->
+            <div class="mb-3 form-check">
+                {% for input in inputs %}
+                    <label for="input">
+                        <input class="form-check-input" name="input" type="radio" id="input" value="{{ input }}">{{ input }}
+                    </label><br>
+                {% endfor %}
+            </div>
+        <!--Old category-->
+            <div class="mb-3">
+                <select class="form-select mx-auto w-auto" name="category">
+
+                </select>
+            </div>
+        <!--New category-->
+            <div class="mb-3">
+                <input class="form-control mx-auto w-auto" name="new_category" placeholder="New name">
+            </div>
+            <button class="btn btn-primary" type="submit">Change Category's name</button>
+        </form>
+    </div>
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Reset
+            document.querySelector("form").reset();
+
+            // Default option of category
+            let defaultOption = '<option disabled selected value="">Category</option>';
+            document.querySelector('select[name="category"]').innerHTML = defaultOption;
+
+
+            // For each input_type button
+            document.querySelectorAll('input[name="input"]').forEach(input_type => {
+                console.log(`Value: ${input_type.value}, Checked: ${input_type.checked}`);
+
+                // Listen for click from each button
+                input_type.addEventListener('click', async function(event) {
+
+                    // Make category interactive
+                    let response = await fetch('/categories_inclusive?input=' + input_type.value);
+                    let rows = await response.json();
+                    let html = defaultOption; // Reset html to avoid duplication
+                    for (let row in rows) {
+                        let category = rows[row].name;
+                        html += '<option value="' + category + '">' + category + '</option>';
+                    }
+                    document.querySelector('select[name="category"]').innerHTML = html;
+                });
+            });
+        });
+    </script>
+{% endblock %}

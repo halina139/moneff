@@ -1,0 +1,99 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Add input
+{% endblock %}
+
+{% block main %}
+    <div class="position-absolute top-50 start-50 translate-middle">
+        <form action="/input" method="post" class="">
+        <!--Input type-->
+            <div class="mb-3 form-check">
+                {% for input in inputs %}
+                    <label for="input">
+                        <input class="form-check-input" name="input" type="radio" id="input" value="{{ input }}">{{ input }}
+                    </label><br>
+                {% endfor %}
+            </div>
+        <!-- Expense Type -->
+        <div class="mb-3" id="conditional" style="display: none;">
+                <select class="form-select mx-auto w-auto" name="expense_type">
+                    <option disabled selected value="">Expense type</option>
+                    {% for expense_type in expense_types %}
+                        <option value="{{ expense_type }}">{{ expense_type }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+        <!-- Category -->
+            <div class="mb-3">
+                <select class="form-select mx-auto w-auto" name="category">
+
+                </select>
+            </div>
+        <!-- Amount -->
+            <div class="mb-3">
+                <span class="currency_symbol">$</span>
+                <input autocomplete="off" class="form-control mx-auto amount" name="amount" placeholder="0.00" type="number" step="any" min="0">
+            </div>
+        <!-- Time -->
+            <div class="mb-3">
+                <input class="form-control mx-auto w-auto" name="time" value="{{ time }}" type="date">
+            </div>
+            <button class="btn btn-primary" type="submit">Add input</button>
+        </form>
+    </div>
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Reset
+            document.querySelector("form").reset();
+
+            // Default option of category
+            let defaultOption = '<option disabled selected value="">Category</option>';
+            document.querySelector('select[name="category"]').innerHTML = defaultOption;
+
+
+            // For each input_type button
+            document.querySelectorAll('input[name="input"]').forEach(input_type => {
+
+                // Reloage page to avoid data inconsistency
+                document.querySelector("form").reset();
+
+                // Select the expense type
+                let expense_types = document.getElementById('conditional');
+
+                // Check the initial state of the buttons
+                if (input_type.checked && input_type.value === 'Expense') {
+                    console.log("Initial check: Expense is checked");
+                    expense_types.style.display = 'block';
+                }
+
+                // Listen for click from each button
+                input_type.addEventListener('click', async function(event) {
+
+                    // Hide or show expense type depending on input type
+                    if (input_type.value === 'Expense' && input_type.checked) {
+                        console.log("Radio button changed");
+                        expense_types.style.display = 'block';
+                    } else {
+                        console.log("Radio button changed");
+                        expense_types.style.display = 'none';
+                    }
+
+                    // Make category interactive
+                    let response = await fetch('/categories?input=' + input_type.value);
+                    let rows = await response.json();
+                    let html = defaultOption; // Reset html to avoid duplication
+                    for (let row in rows) {
+                        let category = rows[row].name;
+                        html += '<option value="' + category + '">' + category + '</option>';
+                    }
+                    document.querySelector('select[name="category"]').innerHTML = html;
+                });
+            });
+        });
+    </script>
+
+{% endblock %}

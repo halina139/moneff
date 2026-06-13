@@ -1,0 +1,66 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Delete categories
+{% endblock %}
+
+{% block main %}
+    <div class="position-absolute top-50 start-50 translate-middle">
+        <form action="/delete_categories" method="post">
+        <!--Input type-->
+            <div class="mb-3 form-check">
+                {% for input in inputs %}
+                    <label for="input">
+                        <input class="form-check-input" name="input" type="radio" id="input" value="{{ input }}">{{ input }}
+                    </label><br>
+                {% endfor %}
+            </div>
+        <!-- Category -->
+            <div class="mb-3">
+                <select class="form-select mx-auto w-auto" name="category">
+
+                </select>
+            </div>
+        <!--Confirm-->
+            <div class="mb-3 form-check">
+                <label class="form-check-label mx-auto" for="delete_all_history">
+                    <input class="form-check-input me-2" name="delete_all_history" type="checkbox" value="delete_all_history" id="delete_all_history">
+                    Also delete history records of this category
+                </label>
+            </div>
+            <button class="btn btn-primary" type="submit">Delete category</button>
+        </form>
+    </div>
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Reset
+            document.querySelector("form").reset();
+
+            // Default option of category
+            let defaultOption = '<option disabled selected value="">Category</option>';
+            document.querySelector('select[name="category"]').innerHTML = defaultOption;
+
+
+            // For each input_type button
+            document.querySelectorAll('input[name="input"]').forEach(input_type => {
+                console.log(`Value: ${input_type.value}, Checked: ${input_type.checked}`);
+
+                // Listen for click from each button
+                input_type.addEventListener('click', async function(event) {
+
+                    // Make category interactive
+                    let response = await fetch('/categories?input=' + input_type.value);
+                    let rows = await response.json();
+                    let html = defaultOption; // Reset html to avoid duplication
+                    for (let row in rows) {
+                        let category = rows[row].name;
+                        html += '<option value="' + category + '">' + category + '</option>';
+                    }
+                    document.querySelector('select[name="category"]').innerHTML = html;
+                });
+            });
+        });
+    </script>
+{% endblock %}

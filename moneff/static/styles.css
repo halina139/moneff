@@ -1,0 +1,60 @@
+:root {
+    --blue_green: #94d1c9;
+    --black: #212529;;
+    --white: #FAF9F6;
+  }
+
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: Verdana;
+    font-size: large;
+    background-color: var(--white);
+}
+
+summary {
+    font-size: 22px;
+}
+
+.amount {
+    display: inline-block;
+    width: 150px;
+}
+
+input[type="number"]::placeholder {
+    text-align: right;
+}
+
+.currency_symbol {
+    margin-right: 10px;
+}
+
+/*Cuz im not gonna change each button ;)*/
+.btn-primary {
+    background-color: var(--black);
+    border-color: var(--black);
+}
+
+.btn-primary:hover {
+    background-color: black;
+    border-color: black
+}
+
+/* For the account setting's navs*/
+.center {
+    margin: auto;
+    height: 70px;
+    width: 50%;
+    transition: height 0.15s ease-in-out, background-color 0.15s ease-in-out;
+}
+
+.center:hover {
+    height: 80px;
+    background-color: black;
+}

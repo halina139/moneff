@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Account setting
+{% endblock %}
+
+{% block main %}
+    <div class="container-fluid position-absolute top-50 start-50 translate-middle">
+        <div class="container-fluid">
+            <nav class="navbar bg-dark border-body border-bottom center" data-bs-theme="dark">
+                <ul class="navbar-nav mx-auto mt-2">
+                    <li class="nav-item"><a class="nav-link" href="/add_categories">Add categories</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="container-fluid">
+            <nav class="navbar bg-dark border-body border-bottom center" data-bs-theme="dark">
+                <ul class="navbar-nav mx-auto mt-2">
+                    <li class="nav-item"><a class="nav-link" href="/delete_categories">Delete categories</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="container-fluid">
+            <nav class="navbar bg-dark border-body border-bottom center" data-bs-theme="dark">
+                <ul class="navbar-nav mx-auto mt-2">
+                    <li class="nav-item"><a class="nav-link" href="/change_categories">Change categories</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="container-fluid">
+            <nav class="navbar bg-dark border-body border-bottom center" data-bs-theme="dark">
+                <ul class="navbar-nav mx-auto mt-2">
+                    <li class="nav-item"><a class="nav-link" href="/integrate_categories">Integrate categories</a></li>            </ul>
+            </nav>
+        </div>
+        <div class="container-fluid">
+            <nav class="navbar bg-dark border-body border-bottom center" data-bs-theme="dark">
+                <ul class="navbar-nav mx-auto mt-2">
+                    <li class="nav-item"><a class="nav-link" href="/change_password">Change password</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Add categories
+{% endblock %}
+
+{% block main %}
+    <div class="position-absolute top-50 start-50 translate-middle">
+        <form action="/add_categories" method="post">
+        <!--Input type-->
+            <div class="mb-3 form-check">
+                {% for input in inputs %}
+                    <label for="input">
+                        <input class="form-check-input" name="input" type="radio" id="input" value="{{ input }}">{{ input }}
+                    </label><br>
+                {% endfor %}
+            </div>
+        <!-- Name -->
+            <div class="mb-3">
+                <input autocomplete="off" class="form-control mx-auto w-auto" name="name" placeholder="Category's name">
+            </div>
+            <button class="btn btn-primary" type="submit">Add category</button>
+        </form>
+    </div>
+{% endblock %}
